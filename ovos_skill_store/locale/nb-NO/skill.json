@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-store.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-store",
+  "package_name": "ovos-skill-store",
+  "pip_spec": "ovos-skill-store",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Skill-butikk",
+  "description": "Finn og installer skills med stemmen, fra én eller flere skill-butikker; skjermen viser hver av dem med ikon og hva du kan si til den.",
+  "examples": [
+    "Finn en skill for været",
+    "Installer vitse-skillen",
+    "Anbefal noen skills"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-store/main/res/icon.png",
+  "tags": [
+    "store",
+    "skills",
+    "install",
+    "emkay"
+  ]
+}
