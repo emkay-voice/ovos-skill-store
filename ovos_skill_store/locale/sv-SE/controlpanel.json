@@ -1,0 +1,5 @@
+{
+ "settings.section.Stores": "Butiker",
+ "settings.stores": "Butikernas adresser",
+ "settings.stores.hint": "Skilj dem åt med kommatecken. Den första söks först."
+}

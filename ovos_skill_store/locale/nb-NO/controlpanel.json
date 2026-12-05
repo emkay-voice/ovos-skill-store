@@ -1,0 +1,5 @@
+{
+ "settings.section.Stores": "Butikker",
+ "settings.stores": "Butikkenes adresser",
+ "settings.stores.hint": "Skill dem med komma. Den første søkes først."
+}
