@@ -1,4 +1,4 @@
-# <img src='res/icon.png' width='50' height='50' style='vertical-align:bottom'/> Skill store
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-store/main/res/icon.png' width='50' height='50' style='vertical-align:bottom'/> Skill store
 
 An [OpenVoiceOS](https://openvoiceos.org) skill to find and install skills
 by voice, from one or more skill stores. The screen shows each skill it
@@ -29,7 +29,7 @@ It is generic: the stores are a setting.
 - **Recommend** picks a few tested skills you don't have yet.
 
 In all twelve languages Emkay ships; the translations other than English and
-Danish are in [`tools/translations.py`](tools/translations.py).
+Danish are in [`tools/translations.py`](https://github.com/emkay-voice/ovos-skill-store/blob/main/tools/translations.py).
 
 ## Stores
 
