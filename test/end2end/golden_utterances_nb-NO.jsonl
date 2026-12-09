@@ -1,0 +1,5 @@
+{"utterance": "Installer vitse-skillen", "lang": "nb-NO", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "anbefal meg en skills", "lang": "nb-NO", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "foreslå noen skills", "lang": "nb-NO", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "hvilke skills anbefaler du", "lang": "nb-NO", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Finn en skill for været", "lang": "nb-NO", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

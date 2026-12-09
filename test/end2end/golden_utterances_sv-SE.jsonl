@@ -1,0 +1,5 @@
+{"utterance": "Installera skämt-skillen", "lang": "sv-SE", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "rekommendera mig en skills", "lang": "sv-SE", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "föreslå några skills", "lang": "sv-SE", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "vilka skills rekommenderar du", "lang": "sv-SE", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Hitta en skill för vädret", "lang": "sv-SE", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

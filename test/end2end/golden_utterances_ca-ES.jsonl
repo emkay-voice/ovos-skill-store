@@ -1,0 +1,5 @@
+{"utterance": "Instal·la la skill d'acudits", "lang": "ca-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "recomana'm una skills", "lang": "ca-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "suggereix-me unes skills", "lang": "ca-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "quines skills recomanes", "lang": "ca-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Troba una skill per al temps", "lang": "ca-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

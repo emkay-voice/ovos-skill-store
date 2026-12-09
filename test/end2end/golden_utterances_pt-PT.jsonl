@@ -1,0 +1,5 @@
+{"utterance": "Instala a skill de anedotas", "lang": "pt-PT", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "recomenda-me uma skills", "lang": "pt-PT", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "sugere-me algumas skills", "lang": "pt-PT", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "que skills recomendas", "lang": "pt-PT", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Encontra uma skill para o tempo", "lang": "pt-PT", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

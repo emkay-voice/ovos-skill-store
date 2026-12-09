@@ -1,0 +1,5 @@
+{"utterance": "Installe la skill des blagues", "lang": "fr-FR", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "recommande-moi une skills", "lang": "fr-FR", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "suggère des skills", "lang": "fr-FR", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "quelles skills recommandes-tu", "lang": "fr-FR", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Trouve une skill pour la météo", "lang": "fr-FR", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

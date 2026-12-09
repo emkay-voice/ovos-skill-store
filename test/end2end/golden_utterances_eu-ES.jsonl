@@ -1,0 +1,5 @@
+{"utterance": "Instalatu txisteen skilla", "lang": "eu-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "gomendatu skill bat", "lang": "eu-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "gomendatu skill batzuk", "lang": "eu-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "zein skill gomendatzen dituzu", "lang": "eu-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Bilatu eguraldirako skill bat", "lang": "eu-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

@@ -1,0 +1,5 @@
+{"utterance": "Installer vittigheds-skillen", "lang": "da-DK", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "anbefal mig en skills", "lang": "da-DK", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "foreslå nogle skills", "lang": "da-DK", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "hvilke skills anbefaler du", "lang": "da-DK", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Find en skill til vejret", "lang": "da-DK", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

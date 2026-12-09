@@ -1,0 +1,5 @@
+{"utterance": "Instala a skill de chistes", "lang": "gl-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "recoméndame unha skills", "lang": "gl-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "suxíreme unhas skills", "lang": "gl-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "que skills recomendas", "lang": "gl-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Atopa unha skill para o tempo", "lang": "gl-ES", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}

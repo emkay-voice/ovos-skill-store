@@ -1,0 +1,5 @@
+{"utterance": "Installeer de grappen-skill", "lang": "nl-NL", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "install.intent", "machine_generated": true}
+{"utterance": "raad me een skills aan", "lang": "nl-NL", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "beveel wat skills aan", "lang": "nl-NL", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "welke skills raad je aan", "lang": "nl-NL", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "recommend.intent", "machine_generated": true}
+{"utterance": "Zoek een skill voor het weer", "lang": "nl-NL", "skill_id": "ovos-skill-store.emkay-voice", "intent_label": "search.intent", "machine_generated": true}
