@@ -1,5 +1,5 @@
 {
- "settings.section.Stores": "Negozi",
- "settings.stores": "Indirizzi dei negozi",
- "settings.stores.hint": "Separali con virgole. Il primo viene cercato per primo."
+ "settings.section.Stores": "Store",
+ "settings.stores": "Indirizzi degli store",
+ "settings.stores.hint": "Separali con una virgola. La ricerca parte dal primo."
 }
