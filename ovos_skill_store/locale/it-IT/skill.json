@@ -5,8 +5,8 @@
   "pip_spec": "ovos-skill-store",
   "license": "Apache-2.0",
   "author": "emkay-voice",
-  "name": "Negozio di skill",
-  "description": "Trova e installa skill con la voce, da uno o più negozi; lo schermo mostra ognuna con la sua icona e cosa le puoi dire.",
+  "name": "Store delle skill",
+  "description": "Trova e installa skill con la voce, da uno o più store; lo schermo mostra ognuna con la sua icona e cosa puoi dirle.",
   "examples": [
     "Trova una skill per il meteo",
     "Installa la skill delle barzellette",

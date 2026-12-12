@@ -1,3 +1,4 @@
-installa la skill {name}
+installa (la|una) skill {name}
+installa la skill (del|della|dei|delle|degli) {name}
 installa {name}
 aggiungi la skill {name}

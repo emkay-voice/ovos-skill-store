@@ -1,4 +1,4 @@
-trova una skill (per|su) {query}
-c'è una skill (per|su) {query}
-cerca nel negozio [di skill] {query}
-che skill ci sono per {query}
+(trova|cerca) una skill (per|su|che) {query}
+c'è una skill (per|su|che) {query}
+cerca (nello store|nel negozio) [delle skill] {query}
+che skill (ci sono|hai) per {query}
