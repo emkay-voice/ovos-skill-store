@@ -1,0 +1,12 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.pip.install:
+    when: install through ovos-core's installer; (succeeded, detail)
+    data: '{packages}'
+listens:
+  ovos.pip.install.complete:
+    does: hears that an install it asked for is done, to tell the user
+  ovos.pip.install.failed:
+    does: hears that an install it asked for failed, to tell the user
