@@ -26,6 +26,11 @@ It is generic: the stores are a setting.
 - **Install** asks before it installs ("Shall I install Jokes?"), then
   installs the way the control panel does, through ovos-core's own installer
   (`ovos.pip.install`), and says what to try once it is in.
+- **Someone else says yes** where more than one person can talk to the same
+  OpenVoiceOS: with `skills.installer.ask: true` in mycroft.conf nothing is
+  installed from here. The skill asks on the bus (`ovos.skills.ask`), and says
+  on the device that asked how it went. [Emkay Home](https://github.com/emkay-voice/emkay-home)
+  does it: someone signed in on the house page says yes.
 - **Recommend** picks a few tested skills you don't have yet.
 
 In all twelve languages Emkay ships; the translations other than English and

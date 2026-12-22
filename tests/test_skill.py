@@ -134,3 +134,47 @@ def test_what_you_have_already(skill, monkeypatch):
     monkeypatch.setattr(pkg, "installed", lambda p: p == "ovos-skill-weather")
     skill.handle_search(Message("x", {"query": "weather"}))
     assert "already" in said(skill) and "What's the weather like?" in said(skill)
+
+
+@pytest.fixture
+def house(skill, monkeypatch):
+    """A house: someone else says yes (skills.installer.ask)."""
+    monkeypatch.setattr(pkg, "Configuration", lambda: {"skills": {"installer": {"ask": True}}})
+    monkeypatch.setattr(skill, "ask_yesno", lambda *a, **k: "yes")
+    skill.asked, skill.pip = [], []
+    skill.bus.on("ovos.pip.install", skill.pip.append)
+    skill.status = "waiting"
+
+    def answer(m):
+        skill.asked.append(m)
+        if skill.status:
+            skill.bus.emit(m.response({"status": skill.status}))
+    skill.bus.on("ovos.skills.ask", answer)
+    return skill
+
+
+KITCHEN = {"source": "Kitchen::abc", "destination": ["skills"], "session": {"session_id": "abc"}}
+
+
+def test_in_a_house_a_yes_only_asks(house):
+    house.handle_install(Message("x", {"name": "jokes"}, dict(KITCHEN)))
+    assert house.asked[0].data == {"package": "ovos-skill-joke", "name": "Jokes"}
+    assert house.asked[0].context["source"] == "Kitchen::abc"      # the house can tell who asks
+    assert not house.pip and "Jokes" in said(house) and "yes" in said(house)
+    for status, word in (("unfit", "fit"), ("many", "again"), ("installed", "already")):
+        house.status = status
+        house.handle_install(Message("x", {"name": "jokes"}, dict(KITCHEN)))
+        assert word in said(house).lower(), said(house)
+    assert not house.pip
+
+
+def test_no_answer_installs_nothing(house, monkeypatch):
+    monkeypatch.setattr(house.bus, "wait_for_response", lambda *a, **k: None)
+    house.handle_install(Message("x", {"name": "jokes"}))
+    assert not house.pip and "again" in said(house)
+
+
+def test_how_it_went_is_said(house):
+    for status, word in (("done", "Tell me a joke"), ("refused", "no"), ("failed", "Jokes")):
+        house.handle_asked_done(Message("ovos.skills.ask.done", {"package": "ovos-skill-joke", "name": "Jokes", "status": status}))
+        assert word in said(house)
