@@ -6,6 +6,11 @@ things you can say to it, as speech bubbles. "Install the joke skill" asks
 first, then installs it the way the control panel does (ovos-core's own
 installer, `ovos.pip.install`), and says what to try once it is in.
 
+Where more than one person can talk to the same OpenVoiceOS, a spoken yes is
+anyone's. With `skills.installer.ask: true` in mycroft.conf nothing is
+installed from here: the skill asks (`ovos.skills.ask`), and whoever looks
+after the device answers – in Emkay Home someone signed in on the house page.
+
 Generic: the stores are a setting, one or more, read in either the Emkay
 store's format or ovos-klondike-mercantile's (stores.py).
 
@@ -21,6 +26,7 @@ from os.path import dirname, isdir, join
 from os import listdir
 
 from ovos_bus_client.message import Message
+from ovos_config.config import Configuration
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -31,6 +37,8 @@ from .stores import Stores, load_words, search
 DEFAULT_STORES = [{"name": "Emkay", "url": "https://store.emkay.ai/data/skills.json"}]
 #: how long an install may take before we stop waiting (a browser is slow)
 INSTALL_TIMEOUT = 900
+#: "someone else says yes": the question, its answer, and how it went
+ASK, ASKED, ASK_DONE = "ovos.skills.ask", "ovos.skills.ask.response", "ovos.skills.ask.done"
 
 
 def installed(package: str) -> bool:
@@ -58,6 +66,7 @@ class StoreSkill(OVOSSkill):
     def initialize(self):
         self.stores = Stores(self.store_list())
         self.settings_change_callback = self._on_settings
+        self.add_event(ASK_DONE, self.handle_asked_done)
 
     def _on_settings(self):
         self.stores = Stores(self.store_list())
@@ -163,15 +172,47 @@ padding:6px 12px;margin:4px 6px 0 0;font-size:14px}}
         self.cards([skill], title)
         if self.ask_yesno("confirm_install", {"name": title}) != "yes":
             return self.speak_dialog("not_installing", {"name": title})
+        if self.must_ask():
+            return self.ask_for(skill, title, message)
         self.speak_dialog("installing", {"name": title})
         ok, detail = self.pip_install(skill.package)
         if not ok:
             return self.speak_dialog("install_failed", {"name": title})
-        examples = skill.text(self.lang)["examples"]
+        self.say_installed(skill, title)
+
+    def say_installed(self, skill, title: str):
+        examples = skill.text(self.lang)["examples"] if skill else []
         if examples:
             self.speak_dialog("installed_try", {"name": title, "example": examples[0]})
         else:
             self.speak_dialog("installed", {"name": title})
+
+    # -- where someone else says yes -----------------------------------------
+
+    @staticmethod
+    def must_ask() -> bool:
+        """Is it for someone else to say yes here (skills.installer.ask)?"""
+        installer = (Configuration().get("skills") or {}).get("installer") or {}
+        return bool(installer.get("ask"))
+
+    def ask_for(self, skill, title: str, message: Message):
+        """Ask for the skill. No answer is a no: nothing is installed from here."""
+        reply = self.bus.wait_for_response(message.forward(ASK, {"package": skill.package, "name": title}),
+                                           ASKED, timeout=10)
+        status = (reply.data or {}).get("status") if reply else None
+        dialog = {"waiting": "asked", "installed": "already_installed", "unfit": "ask_unfit"}.get(status, "ask_later")
+        self.speak_dialog(dialog, {"name": title})
+
+    def handle_asked_done(self, message: Message):
+        """Someone answered, and it was installed or not: said where it was asked for."""
+        data = message.data or {}
+        package, title = str(data.get("package") or ""), str(data.get("name") or data.get("package") or "")
+        if data.get("status") == "done":
+            self.say_installed(next((s for s in self.stores.skills() if s.package == package), None), title)
+        elif data.get("status") == "refused":
+            self.speak_dialog("ask_refused", {"name": title})
+        else:
+            self.speak_dialog("install_failed", {"name": title})
 
     def pip_install(self, package: str):
         """Install through ovos-core's installer; (succeeded, detail)."""

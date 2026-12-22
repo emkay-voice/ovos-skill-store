@@ -5,7 +5,14 @@ emits:
   ovos.pip.install:
     when: install through ovos-core's installer; (succeeded, detail)
     data: '{packages}'
+  ovos.skills.ask:
+    when: a skill is asked for where someone else says yes (skills.installer.ask in mycroft.conf)
+    data: '{package, name}'
 listens:
+  ovos.skills.ask.response:
+    does: 'says how the question went: {status} waiting, installed, unfit, or anything else for "try later"'
+  ovos.skills.ask.done:
+    does: 'says on the device that asked how it ended: {package, name, status} done, refused or failed'
   ovos.pip.install.complete:
     does: hears that an install it asked for is done, to tell the user
   ovos.pip.install.failed:
