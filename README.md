@@ -63,6 +63,34 @@ Installing needs ovos-core's installer with pip allowed
 The setting has a form on the Skills page of the [control panel](https://github.com/OpenVoiceOS/ovos-control-panel), in the languages the
 skill speaks (`settingsmeta.json`, with its texts in `locale/<lang>/controlpanel.json`).
 
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-store.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `stores` | `[{"name": "Emkay", "url": "https://store.emkay.ai/data/skills.json"}]` | The stores it searches: each with its `name` and `url`, in the order you want them |
+
+For example, to look in a store of your own first:
+
+```json
+{
+  "stores": [
+    {
+      "name": "Mine",
+      "url": "https://example.com/skills.json"
+    },
+    {
+      "name": "Emkay",
+      "url": "https://store.emkay.ai/data/skills.json"
+    }
+  ]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep
+the rest. Changes work at once.
+
 ## Questions and ideas
 
 Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-store/issues).
